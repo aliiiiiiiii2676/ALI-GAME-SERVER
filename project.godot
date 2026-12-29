@@ -1,0 +1,10 @@
+config_version=5
+
+[application]
+
+config/name="ALI GAME SERVER"
+run/main_scene=""
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

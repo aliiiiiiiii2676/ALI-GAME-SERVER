@@ -1,36 +1,43 @@
 
 extends Node
 
-const SERVER_IP = "127.0.0.1"
-const SERVER_PORT = 2456
+const SERVER_PORT: int = 2456
+var SERVER_IP: String = "127.0.0.1"
 
-func _ready():
-    connect_to_server()
+var client_peer: ENetMultiplayerPeer
 
-func connect_to_server():
-    var peer = ENetMultiplayerPeer.new()
 
-    var error = peer.create_client(
-        SERVER_IP,
-        SERVER_PORT
-    )
+func _ready() -> void:
+	multiplayer.connected_to_server.connect(_connection_success)
+	multiplayer.connection_failed.connect(_connection_failed)
+	multiplayer.server_disconnected.connect(_server_disconnected)
 
-    if error != OK:
-        print("CONNECTION ERROR: ", error)
-        return
+	connect_to_server()
 
-    multiplayer.multiplayer_peer = peer
 
-    multiplayer.connected_to_server.connect(
-        connection_success
-    )
+func connect_to_server() -> void:
+	client_peer = ENetMultiplayerPeer.new()
 
-    multiplayer.connection_failed.connect(
-        connection_failed
-    )
+	var error := client_peer.create_client(
+		SERVER_IP,
+		SERVER_PORT
+	)
 
-func connection_success():
-    print("CONNECTED TO ALI GAME SERVER!")
+	if error != OK:
+		print("CONNECTION ERROR: ", error)
+		return
 
-func connection_failed():
-    print("FAILED TO CONNECT!")
+	multiplayer.multiplayer_peer = client_peer
+	print("CONNECTING TO SERVER...")
+
+
+func _connection_success() -> void:
+	print("CONNECTED TO ALI GAME SERVER!")
+
+
+func _connection_failed() -> void:
+	print("FAILED TO CONNECT!")
+
+
+func _server_disconnected() -> void:
+	print("SERVER DISCONNECTED!")

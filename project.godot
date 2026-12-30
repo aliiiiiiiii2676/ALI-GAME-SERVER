@@ -1,10 +1,16 @@
+
 config_version=5
 
 [application]
 
 config/name="ALI GAME SERVER"
-run/main_scene=""
+config/description="Dedicated multiplayer server for ALI GAME"
+
+[network]
+
+limits/debugger/max_errors_per_second=10
 
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
+lity"

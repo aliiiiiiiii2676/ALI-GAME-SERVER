@@ -1,33 +1,48 @@
 
 extends SceneTree
 
-const PORT = 2456
-const MAX_PLAYERS = 8
+const PORT: int = 2456
+const MAX_PLAYERS: int = 8
 
-func _initialize():
-    print("======================")
-    print("ALI GAME SERVER V1")
-    print("Starting server...")
+var server_peer: ENetMultiplayerPeer
 
-    var peer = ENetMultiplayerPeer.new()
-    var error = peer.create_server(PORT, MAX_PLAYERS)
 
-    if error != OK:
-        print("SERVER ERROR: ", error)
-        quit()
-        return
+func _initialize() -> void:
+	print("==============================")
+	print("       ALI GAME SERVER")
+	print("          VERSION 2")
+	print("==============================")
+	print("Starting server...")
 
-    multiplayer.multiplayer_peer = peer
+	server_peer = ENetMultiplayerPeer.new()
 
-    multiplayer.peer_connected.connect(player_joined)
-    multiplayer.peer_disconnected.connect(player_left)
+	var error := server_peer.create_server(PORT, MAX_PLAYERS)
 
-    print("SERVER ONLINE!")
-    print("PORT: ", PORT)
-    print("MAX PLAYERS: ", MAX_PLAYERS)
+	if error != OK:
+		print("SERVER ERROR: ", error)
+		quit()
+		return
 
-func player_joined(id):
-    print("PLAYER JOINED: ", id)
+	multiplayer.multiplayer_peer = server_peer
 
-func player_left(id):
-    print("PLAYER LEFT: ", id)
+	multiplayer.peer_connected.connect(_player_joined)
+	multiplayer.peer_disconnected.connect(_player_left)
+
+	print("==============================")
+	print("SERVER ONLINE!")
+	print("PORT: ", PORT)
+	print("MAX PLAYERS: ", MAX_PLAYERS)
+	print("PROTOCOL: ENet / UDP")
+	print("==============================")
+
+
+func _player_joined(id: int) -> void:
+	print("PLAYER JOINED: ", id)
+
+
+func _player_left(id: int) -> void:
+	print("PLAYER LEFT: ", id)
+
+
+func _finalize() -> void:
+	print("ALI GAME SERVER STOPPED")
